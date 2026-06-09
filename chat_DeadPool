@@ -1,0 +1,47 @@
+import readline from 'readline';
+import chalk from 'chalk'
+import boxen from 'boxen'
+
+const tela=readline.createInterface({
+    input:process.stdin,
+    output:process.stdout
+});
+
+console.log('=====================================')
+console.log('============😡DEADPOOL😡============')
+console.log('=====================================')
+
+tela.question(boxen(chalk.red('Ei quem é você de verdade?\n'),{padding:0.5, borderColor:'red' } ),(nome)=>{
+    const tamanho=nome.length;
+    console.log(chalk.red( `Saudações ${nome.toUpperCase()}, 
+    você sabia que seu nome tem ${tamanho} letras? 
+    Informação inútil né? De nada...`))
+
+tela.question('Em que você veio ao mundo? Não vale mentir\n',
+    (ano)=>{
+    const idade=2026-parseInt(ano)
+    console.log(`Voce tem ${idade} anos... Caramba 
+        nem minha regeneração cura essa velhice`)
+
+tela.question('Voce quer saber um segredo?\n',(resposta)=>{
+    const respostaLimpa=resposta.toLowerCase().trim()
+    const palavrasTop=['sim', 'yes', 'ss', 'ok', 'claro','com certeza']
+
+    if(palavrasTop.includes(respostaLimpa)){
+        console.log(`O segredo é😂: Estamos presos em uma atividade
+            de Back end no CEEP `)
+        console.log('Encerrando o programa...')
+        tela.close()
+    }
+
+    else if(respostaLimpa==='não' || respostaLimpa==='nao'){
+        console.log(`Beleza, também não te conto, Vou merendar`)
+        console.log('Encerrando o programa...')
+        tela.close()
+    }
+
+    else{
+        console.log(`Olha ${nome}, 
+            não entendi nada . Meu negócio é foco e ação FUIII!!!!!🤬`)
+            console.log('Encerrando o programa...')
+            tela.close()
